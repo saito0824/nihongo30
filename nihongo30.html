@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nihongo 30 — 30 frases essenciais em japonês</title>
+<style>
+  :root{
+    --ai:#1a3a5c;        /* indigo (藍) */
+    --ai-deep:#122a44;
+    --shu:#e0533c;       /* vermilion (朱) */
+    --shu-soft:#f3c4ba;
+    --kin:#c2922a;       /* gold (金) — mastered */
+    --paper:#faf7f1;
+    --paper-2:#f2ece0;
+    --ink:#21262e;
+    --muted:#6f7682;
+    --line:#e3dccd;
+    --ok:#2f8a5b;
+    --ng:#cf4a3c;
+    --shadow:0 10px 30px rgba(18,42,68,.10);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(224,83,60,.06), transparent 60%),
+      radial-gradient(1000px 500px at -10% 110%, rgba(26,58,92,.07), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  .jp{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif;}
+  .wrap{max-width:680px;margin:0 auto;padding:20px 18px 90px;}
+
+  /* Header */
+  header.top{display:flex;align-items:center;gap:12px;padding:6px 2px 18px;}
+  .seal{
+    width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+    background:var(--shu);color:#fff;display:grid;place-items:center;
+    font-weight:700;font-size:22px;box-shadow:0 6px 16px rgba(224,83,60,.35);
+    transform:rotate(-3deg);
+  }
+  .seal span{transform:rotate(3deg)}
+  .brand h1{margin:0;font-size:19px;letter-spacing:.2px;color:var(--ai)}
+  .brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* Home menu */
+  .lead{
+    background:linear-gradient(160deg,var(--ai),var(--ai-deep));
+    color:#fff;border-radius:var(--r);padding:22px 22px 24px;margin-bottom:18px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .lead::after{content:"日本語";position:absolute;right:-6px;bottom:-22px;font-size:96px;
+    font-weight:800;color:rgba(255,255,255,.06);letter-spacing:-2px;}
+  .lead h2{margin:0 0 6px;font-size:22px}
+  .lead p{margin:0;font-size:13.5px;opacity:.85;max-width:30ch}
+  .lead .stat{margin-top:16px;display:inline-flex;align-items:baseline;gap:8px;
+    background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;font-size:13px}
+  .lead .stat b{font-size:18px;color:var(--shu-soft)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tile{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:18px 16px;cursor:pointer;transition:.18s transform,.18s box-shadow;
+    display:flex;flex-direction:column;gap:6px;text-align:left;
+  }
+  .tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .tile:active{transform:translateY(0)}
+  .tile .ic{font-size:24px}
+  .tile .t{font-weight:700;color:var(--ai);font-size:15.5px}
+  .tile .d{font-size:12px;color:var(--muted);line-height:1.35}
+  .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+  .tile.wide .ic{font-size:26px}
+
+  /* Generic screen */
+  .screen{display:none}
+  .screen.active{display:block}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .back{background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:8px 12px;cursor:pointer;font-size:14px;color:var(--ai);font-weight:600}
+  .bar h3{margin:0;font-size:16px;color:var(--ai);flex:1}
+  .counter{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  /* Card */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);padding:30px 22px;min-height:300px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .cat-tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--shu);
+    font-weight:700;margin-bottom:14px}
+  .pt-big{font-size:23px;font-weight:600;color:var(--ink);max-width:24ch}
+  .hint{margin-top:14px;font-size:13px;color:var(--muted)}
+  .reveal{width:100%;border-top:1px dashed var(--line);margin-top:22px;padding-top:22px;display:none}
+  .reveal.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ja-big{font-size:34px;font-weight:700;color:var(--ai);line-height:1.3}
+  .kana{font-size:16px;color:var(--muted);margin-top:8px}
+  .romaji{font-size:15px;color:var(--shu);font-style:italic;margin-top:2px}
+
+  .speak{margin-top:18px;background:var(--ai);color:#fff;border:none;border-radius:999px;
+    padding:11px 22px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;transition:.15s}
+  .speak:hover{background:var(--ai-deep)}
+  .speak.sm{padding:7px 12px;font-size:13px;margin:0}
+
+  .row{display:flex;gap:10px;margin-top:18px}
+  .btn{flex:1;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;
+    cursor:pointer;transition:.15s}
+  .btn-primary{background:var(--shu);color:#fff}
+  .btn-primary:hover{filter:brightness(.96)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ai)}
+  .btn-ghost:disabled{opacity:.4;cursor:default}
+
+  /* Quiz / Listening choices */
+  .prompt{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;
+    text-align:center;box-shadow:var(--shadow);margin-bottom:16px}
+  .prompt .q{font-size:21px;font-weight:600}
+  .prompt .sub{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .choices{display:grid;gap:11px}
+  .choice{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;
+    cursor:pointer;font-size:18px;text-align:center;transition:.12s;font-weight:600;color:var(--ink)}
+  .choice:hover{border-color:var(--ai)}
+  .choice.correct{background:#e8f5ee;border-color:var(--ok);color:#1c5e3c}
+  .choice.wrong{background:#fbe9e7;border-color:var(--ng);color:#8c2c22}
+  .choice .cr{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:3px}
+  .choice ruby{ruby-position:over}
+  .choice rt{font-size:.5em;color:var(--shu);font-weight:600;letter-spacing:.5px}
+  .choice.correct rt{color:#1c5e3c}
+  .choice.wrong rt{color:#8c2c22}
+  .choice.disabled{cursor:default}
+  .feedback{text-align:center;margin-top:14px;min-height:24px;font-weight:700;font-size:15px}
+  .feedback.ok{color:var(--ok)}.feedback.ng{color:var(--ng)}
+
+  /* Vocab list */
+  .voc{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+  .voc-head{padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer}
+  .voc-num{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--paper-2);
+    color:var(--ai);font-size:12px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+  .voc-head .pt{flex:1;font-size:14.5px;font-weight:600}
+  .voc-head .chev{color:var(--muted);transition:.2s;font-size:13px}
+  .voc.open .chev{transform:rotate(90deg)}
+  .voc-body{display:none;border-top:1px solid var(--line);padding:6px 16px 14px}
+  .voc.open .voc-body{display:block}
+  .var{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .var:last-child{border-bottom:none}
+  .var .txt{flex:1}
+  .var .vj{font-size:17px;font-weight:700;color:var(--ai)}
+  .var .vk{font-size:12px;color:var(--muted)}
+  .var .vr{font-size:12px;color:var(--shu);font-style:italic}
+  .var .vp{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .mini{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--paper-2);
+    border:none;cursor:pointer;font-size:16px;color:var(--ai)}
+  .mini:hover{background:var(--shu-soft)}
+
+  /* Dashboard */
+  .dash-top{display:flex;gap:12px;margin-bottom:16px}
+  .kpi{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+  .kpi b{display:block;font-size:28px;color:var(--ai);font-variant-numeric:tabular-nums}
+  .kpi span{font-size:11.5px;color:var(--muted)}
+  .kpi.gold b{color:var(--kin)}
+  .progress{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .progress .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .track{height:12px;background:var(--paper-2);border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,var(--shu),var(--kin));border-radius:999px;transition:width .5s}
+  .legend{display:flex;gap:14px;margin-top:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .pl{list-style:none;margin:0;padding:0}
+  .pl li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;
+    display:flex;align-items:center;gap:12px}
+  .pl .st{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;flex:0 0 auto}
+  .st.n{background:var(--paper-2);color:var(--muted)}
+  .st.p{background:#fbeede;color:#9a6612}
+  .st.m{background:#e8f5ee;color:#1c5e3c}
+  .pl .ptxt{flex:1;font-size:13.5px}
+  .pl .acc{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
+  .reset{background:none;border:none;color:var(--shu);font-size:12.5px;cursor:pointer;text-decoration:underline;margin-top:8px}
+  .done{background:linear-gradient(160deg,var(--ai),var(--ai-deep));color:#fff;border-radius:22px;
+    padding:34px 24px;text-align:center;box-shadow:var(--shadow)}
+  .done h3{margin:0 0 6px;color:#fff;font-size:22px}
+  .done .big{font-size:46px;font-weight:800;margin:10px 0;color:var(--shu-soft)}
+  .done p{opacity:.85;font-size:14px;margin:0 0 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="seal"><span>日</span></div>
+    <div class="brand">
+      <h1>Nihongo 30</h1>
+      <p>30 frases essenciais para o dia a dia no Japão</p>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="lead">
+      <h2>Konnichiwa! 👋</h2>
+      <p>Aprenda as 30 frases mais úteis em japonês — com áudio, leitura e prática.</p>
+      <div class="stat"><b id="homePct">0%</b> <span>dominado</span></div>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="go('flash')">
+        <div class="ic">🗂️</div><div class="t">Cartões</div>
+        <div class="d">Veja em português e lembre o japonês.</div>
+      </button>
+      <button class="tile" onclick="go('quiz')">
+        <div class="ic">✏️</div><div class="t">Quiz</div>
+        <div class="d">Escolha o japonês certo. Conta para o progresso.</div>
+      </button>
+      <button class="tile" onclick="go('listen')">
+        <div class="ic">🎧</div><div class="t">Escuta</div>
+        <div class="d">Ouça o japonês e adivinhe o sentido.</div>
+      </button>
+      <button class="tile" onclick="go('vocab')">
+        <div class="ic">📒</div><div class="t">Vocabulário</div>
+        <div class="d">Lista completa com áudio e variações.</div>
+      </button>
+      <button class="tile wide" onclick="go('dash')">
+        <div class="ic">📊</div>
+        <div><div class="t">Painel de progresso</div>
+        <div class="d">Veja o que você já domina e o que falta treinar.</div></div>
+      </button>
+    </div>
+    <p class="note">Dica: toque em 🔊 para ouvir a pronúncia (voz japonesa do seu aparelho).</p>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="flash" class="screen">
+    <div class="bar"><button class="back" onclick="go('home')">← Início</button>
+      <h3>Cartões</h3><span class="counter" id="flashCount"></span></div>
+    <div class="card">
+      <div class="cat-tag" id="fCat"></div>
+      <div class="pt-big" id="fPt"></div>
+      <div class="hint" id="fHint">Pense no japonês, depois toque em “Mostrar”.</div>
+      <div class="reveal" id="fReveal">
+        <div class="ja-big jp" id="fJa"></div>
+        <div class="kana jp" id="fKana"></div>
+        <div class="romaji" id="fRomaji"></div>
+        <button class="speak" id="fSpeak">🔊 Ouvir</button>
+      </div>
+      <div class="row" style="width:100%">
+        <button class="btn btn-ghost" id="fShow" onclick="flashShow()">Mostrar</button>
+        <button class="btn btn-primary" id="fNext" onclick="flashNext()">Próximo →</button>
+      </div>
+    </div>
+    <p class="note">Ordem aleatória. Ao terminar as 30, embaralha de novo para a volta seguinte.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="screen">
+    <div class="bar"><button class="back" onclick="go('home')">← Início</button>
+      <h3>Quiz</h3><span class="counter" id="quizCount"></span></div>
+    <div class="prompt"><div class="q" id="qPt"></div><div class="sub">Escolha o japonês correto</div></div>
+    <div class="choices" id="qChoices"></div>
+    <div class="feedback" id="qFb"></div>
+    <div class="row"><button class="btn btn-primary" id="qNext" style="display:none" onclick="quizNext()">Próximo →</button></div>
+  </section>
+
+  <!-- LISTENING -->
+  <section id="listen" class="screen">
+    <div class="bar"><button class="back" onclick="go('home')">← Início</button>
+      <h3>Escuta</h3><span class="counter" id="lisCount"></span></div>
+    <div class="prompt">
+      <button class="speak" id="lSpeak" style="margin-top:0">🔊 Ouvir o japonês</button>
+      <div class="sub">Qual é o sentido em português?</div>
+    </div>
+    <div class="choices" id="lChoices"></div>
+    <div class="feedback" id="lFb"></div>
+    <div class="row"><button class="btn btn-primary" id="lNext" style="display:none" onclick="listenNext()">Próximo →</button></div>
+  </section>
+
+  <!-- VOCAB -->
+  <section id="vocab" class="screen">
+    <div class="bar"><button class="back" onclick="go('home')">← Início</button>
+      <h3>Vocabulário</h3><span class="counter">30 frases</span></div>
+    <div id="vocList"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dash" class="screen">
+    <div class="bar"><button class="back" onclick="go('home')">← Início</button><h3>Painel de progresso</h3></div>
+    <div class="dash-top">
+      <div class="kpi"><b id="kN">30</b><span>Não estudadas</span></div>
+      <div class="kpi"><b id="kP">0</b><span>Em treino</span></div>
+      <div class="kpi gold"><b id="kM">0</b><span>Dominadas</span></div>
+    </div>
+    <div class="progress">
+      <div class="lbl"><span>Dominadas</span><span id="dPct">0 / 30</span></div>
+      <div class="track"><div class="fill" id="dFill" style="width:0%"></div></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--paper-2)"></i>Não estudada</span>
+        <span><i class="dot" style="background:#f0b65a"></i>Em treino</span>
+        <span><i class="dot" style="background:var(--kin)"></i>Dominada</span>
+      </div>
+    </div>
+    <ul class="pl" id="dList"></ul>
+    <div style="text-align:center"><button class="reset" onclick="resetProgress()">Zerar progresso</button></div>
+    <p class="note">“Dominada” = respondida 3+ vezes no quiz com 80% ou mais de acerto.</p>
+  </section>
+
+</div>
+
+<script>
+/* ---------- DADOS: 30 frases (japonês verificado) ---------- */
+const PHRASES = [
+  {id:1, cat:"Saudações", vars:[{ja:"おはようございます。",kana:"おはようございます",ro:"Ohayō gozaimasu.",pt:"Bom dia."}]},
+  {id:2, cat:"Saudações", vars:[{ja:"こんにちは。",kana:"こんにちは",ro:"Konnichiwa.",pt:"Boa tarde. / Olá."}]},
+  {id:3, cat:"Saudações", vars:[{ja:"こんばんは。",kana:"こんばんは",ro:"Konbanwa.",pt:"Boa noite. (ao chegar)"}]},
+  {id:4, cat:"Saudações", vars:[{ja:"さようなら。",kana:"さようなら",ro:"Sayōnara.",pt:"Adeus. / Tchau."}]},
+  {id:5, cat:"Saudações", vars:[{ja:"おやすみなさい。",kana:"おやすみなさい",ro:"Oyasuminasai.",pt:"Boa noite. (ao dormir)"}]},
+
+  {id:6, cat:"Cortesia", vars:[{ja:"ありがとうございます。",kana:"ありがとうございます",ro:"Arigatō gozaimasu.",pt:"Obrigado(a)."}]},
+  {id:7, cat:"Cortesia", vars:[{ja:"すみません。",kana:"すみません",ro:"Sumimasen.",pt:"Com licença. / Desculpe."}]},
+  {id:8, cat:"Cortesia", vars:[{ja:"ごめんなさい。",kana:"ごめんなさい",ro:"Gomennasai.",pt:"Me desculpe."}]},
+  {id:9, cat:"Cortesia", vars:[{ja:"お願いします。",kana:"おねがいします",ro:"Onegaishimasu.",pt:"Por favor."}]},
+  {id:10, cat:"Cortesia", vars:[{ja:"はい。／ いいえ。",kana:"はい。／ いいえ。",ro:"Hai. / Iie.",pt:"Sim. / Não."}]},
+
+  {id:11, cat:"Apresentação", vars:[{ja:"はじめまして。",kana:"はじめまして",ro:"Hajimemashite.",pt:"Prazer em conhecer."}]},
+  {id:12, cat:"Apresentação", vars:[
+    {ja:"私はマリアです。",kana:"わたしはマリアです",ro:"Watashi wa Maria desu.",pt:"Eu sou a Maria."},
+    {ja:"私はブラジル人です。",kana:"わたしはブラジルじんです",ro:"Watashi wa burajirujin desu.",pt:"Eu sou brasileiro(a)."},
+    {ja:"私は学生です。",kana:"わたしはがくせいです",ro:"Watashi wa gakusei desu.",pt:"Eu sou estudante."}]},
+  {id:13, cat:"Apresentação", vars:[{ja:"よろしくお願いします。",kana:"よろしくおねがいします",ro:"Yoroshiku onegaishimasu.",pt:"Muito prazer. / Conto com você."}]},
+  {id:14, cat:"Apresentação", vars:[{ja:"お元気ですか？",kana:"おげんきですか？",ro:"Ogenki desu ka?",pt:"Como vai?"}]},
+  {id:15, cat:"Apresentação", vars:[{ja:"日本語が少しわかります。",kana:"にほんごがすこしわかります",ro:"Nihongo ga sukoshi wakarimasu.",pt:"Entendo um pouco de japonês."}]},
+
+  {id:16, cat:"Quando precisa de ajuda", vars:[{ja:"すみません、わかりません。",kana:"すみません、わかりません",ro:"Sumimasen, wakarimasen.",pt:"Desculpe, não entendi."}]},
+  {id:17, cat:"Quando precisa de ajuda", vars:[{ja:"もう一度お願いします。",kana:"もういちどおねがいします",ro:"Mō ichido onegaishimasu.",pt:"Mais uma vez, por favor."}]},
+  {id:18, cat:"Quando precisa de ajuda", vars:[{ja:"ゆっくり話してください。",kana:"ゆっくりはなしてください",ro:"Yukkuri hanashite kudasai.",pt:"Fale devagar, por favor."}]},
+  {id:19, cat:"Quando precisa de ajuda", vars:[{ja:"助けてください。",kana:"たすけてください",ro:"Tasukete kudasai.",pt:"Me ajude, por favor."}]},
+  {id:20, cat:"Quando precisa de ajuda", vars:[{ja:"大丈夫です。",kana:"だいじょうぶです",ro:"Daijōbu desu.",pt:"Está tudo bem."}]},
+
+  {id:21, cat:"Compras e restaurante", vars:[{ja:"これはいくらですか？",kana:"これはいくらですか？",ro:"Kore wa ikura desu ka?",pt:"Quanto custa isto?"}]},
+  {id:22, cat:"Compras e restaurante", vars:[
+    {ja:"これをください。",kana:"これをください",ro:"Kore o kudasai.",pt:"Me dê isto, por favor."},
+    {ja:"お水をください。",kana:"おみずをください",ro:"Omizu o kudasai.",pt:"Me dê água, por favor."},
+    {ja:"メニューをください。",kana:"メニューをください",ro:"Menyū o kudasai.",pt:"Me dê o cardápio, por favor."}]},
+  {id:23, cat:"Compras e restaurante", vars:[
+    {ja:"トイレはありますか？",kana:"トイレはありますか？",ro:"Toire wa arimasu ka?",pt:"Tem banheiro?"},
+    {ja:"Wi-Fiはありますか？",kana:"ワイファイはありますか？",ro:"Wi-Fi wa arimasu ka?",pt:"Tem Wi-Fi?"},
+    {ja:"英語のメニューはありますか？",kana:"えいごのメニューはありますか？",ro:"Eigo no menyū wa arimasu ka?",pt:"Tem cardápio em inglês?"}]},
+  {id:24, cat:"Compras e restaurante", vars:[{ja:"お会計をお願いします。",kana:"おかいけいをおねがいします",ro:"Okaikei o onegaishimasu.",pt:"A conta, por favor."}]},
+  {id:25, cat:"Compras e restaurante", vars:[
+    {ja:"いただきます。",kana:"いただきます",ro:"Itadakimasu.",pt:"(antes de comer) “Vou comer.”"},
+    {ja:"ごちそうさまでした。",kana:"ごちそうさまでした",ro:"Gochisōsama deshita.",pt:"(depois de comer) “Obrigado pela refeição.”"}]},
+
+  {id:26, cat:"Locomoção", vars:[
+    {ja:"駅はどこですか？",kana:"えきはどこですか？",ro:"Eki wa doko desu ka?",pt:"Onde fica a estação?"},
+    {ja:"トイレはどこですか？",kana:"トイレはどこですか？",ro:"Toire wa doko desu ka?",pt:"Onde fica o banheiro?"},
+    {ja:"出口はどこですか？",kana:"でぐちはどこですか？",ro:"Deguchi wa doko desu ka?",pt:"Onde fica a saída?"}]},
+  {id:27, cat:"Locomoção", vars:[
+    {ja:"駅へ行きたいです。",kana:"えきへいきたいです",ro:"Eki e ikitai desu.",pt:"Quero ir para a estação."},
+    {ja:"空港へ行きたいです。",kana:"くうこうへいきたいです",ro:"Kūkō e ikitai desu.",pt:"Quero ir para o aeroporto."},
+    {ja:"病院へ行きたいです。",kana:"びょういんへいきたいです",ro:"Byōin e ikitai desu.",pt:"Quero ir para o hospital."}]},
+  {id:28, cat:"Locomoção", vars:[{ja:"ここはどこですか？",kana:"ここはどこですか？",ro:"Koko wa doko desu ka?",pt:"Onde eu estou? / Que lugar é este?"}]},
+
+  {id:29, cat:"Dia a dia", vars:[
+    {ja:"寿司が好きです。",kana:"すしがすきです",ro:"Sushi ga suki desu.",pt:"Eu gosto de sushi."},
+    {ja:"日本が好きです。",kana:"にほんがすきです",ro:"Nihon ga suki desu.",pt:"Eu gosto do Japão."},
+    {ja:"音楽が好きです。",kana:"おんがくがすきです",ro:"Ongaku ga suki desu.",pt:"Eu gosto de música."}]},
+  {id:30, cat:"Dia a dia", vars:[{ja:"また会いましょう。",kana:"またあいましょう",ro:"Mata aimashō.",pt:"Até mais. / Vamos nos ver de novo."}]},
+];
+
+/* ---------- TTS (Web Speech API, ja-JP) ---------- */
+let JA_VOICE=null;
+function loadVoice(){
+  const vs=speechSynthesis.getVoices();
+  const ja=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ja"));
+  // prioriza vozes femininas comuns (Kyoko, O-Ren, Hina...)
+  const pref=["kyoko","o-ren","oren","hina","sayaka","nanami","ayumi"];
+  JA_VOICE = ja.find(v=>pref.some(p=>v.name.toLowerCase().includes(p)))
+          || ja.find(v=>!/otoya|hattori|ichiro|male/i.test(v.name))
+          || ja[0] || null;
+}
+if("speechSynthesis" in window){ loadVoice(); speechSynthesis.onvoiceschanged=loadVoice; }
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const clean=text.replace(/[。、？！]/g,"").replace(/／/g," ");
+    const u=new SpeechSynthesisUtterance(clean);
+    u.lang="ja-JP"; u.rate=.92; u.pitch=1.0;
+    if(JA_VOICE) u.voice=JA_VOICE;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- Progresso (localStorage) ---------- */
+const KEY="nihongo30_progress";
+let stats=load();
+function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};} }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(stats));}catch(e){} }
+function rec(id){ if(!stats[id]) stats[id]={a:0,c:0}; return stats[id]; }
+function statusOf(id){
+  const s=stats[id]; if(!s||s.a===0) return "n";
+  if(s.a>=3 && s.c/s.a>=0.8) return "m";
+  return "p";
+}
+
+/* ---------- util ---------- */
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function randVar(p){return pick(p.vars);}
+
+/* ---------- Furigana (ruby) por frase com kanji ---------- */
+const FURI={
+  "お願いします。":"お<ruby>願<rt>ねが</rt></ruby>いします。",
+  "私はマリアです。":"<ruby>私<rt>わたし</rt></ruby>はマリアです。",
+  "私はブラジル人です。":"<ruby>私<rt>わたし</rt></ruby>はブラジル<ruby>人<rt>じん</rt></ruby>です。",
+  "私は学生です。":"<ruby>私<rt>わたし</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>です。",
+  "よろしくお願いします。":"よろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
+  "お元気ですか？":"お<ruby>元気<rt>げんき</rt></ruby>ですか？",
+  "日本語が少しわかります。":"<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しわかります。",
+  "もう一度お願いします。":"もう<ruby>一度<rt>いちど</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+  "ゆっくり話してください。":"ゆっくり<ruby>話<rt>はな</rt></ruby>してください。",
+  "助けてください。":"<ruby>助<rt>たす</rt></ruby>けてください。",
+  "大丈夫です。":"<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+  "お水をください。":"お<ruby>水<rt>みず</rt></ruby>をください。",
+  "英語のメニューはありますか？":"<ruby>英語<rt>えいご</rt></ruby>のメニューはありますか？",
+  "お会計をお願いします。":"お<ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。",
+  "駅はどこですか？":"<ruby>駅<rt>えき</rt></ruby>はどこですか？",
+  "出口はどこですか？":"<ruby>出口<rt>でぐち</rt></ruby>はどこですか？",
+  "駅へ行きたいです。":"<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。",
+  "空港へ行きたいです。":"<ruby>空港<rt>くうこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。",
+  "病院へ行きたいです。":"<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。",
+  "寿司が好きです。":"<ruby>寿司<rt>すし</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+  "日本が好きです。":"<ruby>日本<rt>にほん</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+  "音楽が好きです。":"<ruby>音楽<rt>おんがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+  "また会いましょう。":"また<ruby>会<rt>あ</rt></ruby>いましょう。"
+};
+function furi(v){ return FURI[v.ja] || v.ja; }
+
+function go(s){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+  $(s).classList.add("active");
+  window.scrollTo(0,0);
+  if(s==="flash") startFlash();
+  if(s==="quiz") startQuiz();
+  if(s==="listen") startListen();
+  if(s==="vocab") buildVocab();
+  if(s==="dash") buildDash();
+  if(s==="home") refreshHome();
+}
+function refreshHome(){
+  const m=PHRASES.filter(p=>statusOf(p.id)==="m").length;
+  $("homePct").textContent=Math.round(m/PHRASES.length*100)+"%";
+}
+
+/* ---------- FLASHCARDS ---------- */
+let fDeck=[], fIdx=0, fLap=1, fCur=null;
+function startFlash(){ fDeck=shuffle(PHRASES); fIdx=0; fLap=1; renderFlash(); }
+function renderFlash(){
+  fCur=randVar(fDeck[fIdx]);
+  $("fCat").textContent=fDeck[fIdx].cat;
+  $("fPt").textContent=fCur.pt;
+  $("fJa").textContent=fCur.ja;
+  $("fKana").textContent=fCur.kana;
+  $("fRomaji").textContent=fCur.ro;
+  $("fReveal").classList.remove("show");
+  $("fHint").style.display="block";
+  $("fShow").style.display="block";
+  $("fSpeak").onclick=()=>speak(fCur.ja);
+  $("flashCount").textContent="Volta "+fLap+" · "+(fIdx+1)+" / "+fDeck.length;
+  const last=fIdx===fDeck.length-1;
+  $("fNext").textContent=last?"🔄 Mais uma volta":"Próximo →";
+}
+function flashShow(){
+  $("fReveal").classList.add("show");
+  $("fHint").style.display="none";
+  $("fShow").style.display="none";
+  speak(fCur.ja);
+}
+function flashNext(){
+  if(fIdx===fDeck.length-1){ fDeck=shuffle(PHRASES); fIdx=0; fLap++; }
+  else fIdx++;
+  renderFlash();
+}
+
+/* ---------- QUIZ (PT -> JA) ---------- */
+let qOrder=[], qIdx=0, qCur=null, qVar=null, qAnswered=false;
+function orderByWeak(){
+  return PHRASES.slice().sort((a,b)=>{
+    const wa=weak(a.id), wb=weak(b.id);
+    if(wb!==wa) return wb-wa;
+    return Math.random()-0.5;
+  });
+}
+function weak(id){ const s=stats[id]; if(!s||s.a===0) return 1; return 1-(s.c/s.a); }
+function startQuiz(){ qOrder=orderByWeak(); qIdx=0; renderQuiz(); }
+function renderQuiz(){
+  qAnswered=false;
+  qCur=qOrder[qIdx]; qVar=randVar(qCur);
+  $("qPt").textContent=qVar.pt;
+  // 3 distratores de outras frases
+  const others=shuffle(PHRASES.filter(p=>p.id!==qCur.id)).slice(0,3).map(p=>randVar(p));
+  const opts=shuffle([qVar,...others]);
+  const box=$("qChoices"); box.innerHTML="";
+  opts.forEach(v=>{
+    const d=document.createElement("div");
+    d.className="choice jp"; d.innerHTML=furi(v); d.dataset.ja=v.ja;
+    d.onclick=()=>answerQuiz(d,v.ja);
+    box.appendChild(d);
+  });
+  $("qFb").textContent=""; $("qFb").className="feedback";
+  $("qNext").style.display="none";
+  $("quizCount").textContent=(qIdx+1)+" / "+qOrder.length;
+}
+function answerQuiz(el,opt){
+  if(qAnswered) return; qAnswered=true;
+  const r=rec(qCur.id); r.a++;
+  const correct = opt===qVar.ja;
+  if(correct) r.c++;
+  save();
+  document.querySelectorAll("#qChoices .choice").forEach(c=>{
+    c.classList.add("disabled");
+    if(c.dataset.ja===qVar.ja) c.classList.add("correct");
+    else if(c===el) c.classList.add("wrong");
+  });
+  // mostra leitura (romaji) sob a resposta correta
+  const cr=document.createElement("span"); cr.className="cr";
+  cr.textContent=qVar.ro;
+  const right=[...document.querySelectorAll("#qChoices .choice")].find(c=>c.dataset.ja===qVar.ja);
+  if(right) right.appendChild(cr);
+  $("qFb").textContent=correct?"✓ Isso!":"✗ A resposta certa está em verde";
+  $("qFb").className="feedback "+(correct?"ok":"ng");
+  speak(qVar.ja);
+  $("qNext").style.display="block";
+}
+function quizNext(){ if(qIdx<qOrder.length-1){qIdx++;renderQuiz();} else {go("dash");} }
+
+/* ---------- LISTENING (JA audio -> PT) ---------- */
+let lOrder=[], lIdx=0, lCur=null, lVar=null, lAnswered=false;
+function startListen(){ lOrder=shuffle(PHRASES); lIdx=0; renderListen(); }
+function renderListen(){
+  lAnswered=false;
+  lCur=lOrder[lIdx]; lVar=randVar(lCur);
+  $("lSpeak").onclick=()=>speak(lVar.ja);
+  const others=shuffle(PHRASES.filter(p=>p.id!==lCur.id)).slice(0,3).map(p=>randVar(p).pt);
+  const opts=shuffle([lVar.pt,...others]);
+  const box=$("lChoices"); box.innerHTML="";
+  opts.forEach(opt=>{
+    const d=document.createElement("div");
+    d.className="choice"; d.style.fontSize="15px"; d.textContent=opt;
+    d.onclick=()=>answerListen(d,opt);
+    box.appendChild(d);
+  });
+  $("lFb").textContent=""; $("lFb").className="feedback";
+  $("lNext").style.display="none";
+  $("lisCount").textContent=(lIdx+1)+" / "+lOrder.length;
+  setTimeout(()=>speak(lVar.ja),250);
+}
+function answerListen(el,opt){
+  if(lAnswered) return; lAnswered=true;
+  const correct=opt===lVar.pt;
+  document.querySelectorAll("#lChoices .choice").forEach(c=>{
+    c.classList.add("disabled");
+    if(c.textContent===lVar.pt) c.classList.add("correct");
+    else if(c===el) c.classList.add("wrong");
+  });
+  const fb=$("lFb");
+  fb.innerHTML=(correct?"✓ Isso! ":"✗ ")+"<span class='jp'>"+lVar.ja+"</span> · "+lVar.ro;
+  fb.className="feedback "+(correct?"ok":"ng");
+  $("lNext").style.display="block";
+}
+function listenNext(){ if(lIdx<lOrder.length-1){lIdx++;renderListen();} else {go("home");} }
+
+/* ---------- VOCAB ---------- */
+function buildVocab(){
+  const c=$("vocList"); c.innerHTML="";
+  PHRASES.forEach(p=>{
+    const wrap=document.createElement("div"); wrap.className="voc";
+    const head=document.createElement("div"); head.className="voc-head";
+    head.innerHTML="<div class='voc-num'>"+p.id+"</div><div class='pt'>"+p.vars[0].pt+
+      (p.vars.length>1?" <span style='color:var(--muted);font-weight:500'>(+"+(p.vars.length-1)+")</span>":"")+
+      "</div><div class='chev'>▶</div>";
+    head.onclick=()=>wrap.classList.toggle("open");
+    const body=document.createElement("div"); body.className="voc-body";
+    p.vars.forEach(v=>{
+      const row=document.createElement("div"); row.className="var";
+      row.innerHTML="<div class='txt'><div class='vj jp'>"+v.ja+"</div>"+
+        "<div class='vk jp'>"+v.kana+"</div><div class='vr'>"+v.ro+"</div>"+
+        "<div class='vp'>"+v.pt+"</div></div>";
+      const b=document.createElement("button"); b.className="mini"; b.textContent="🔊";
+      b.onclick=(e)=>{e.stopPropagation();speak(v.ja);};
+      row.appendChild(b); body.appendChild(row);
+    });
+    wrap.appendChild(head); wrap.appendChild(body); c.appendChild(wrap);
+  });
+}
+
+/* ---------- DASHBOARD ---------- */
+function buildDash(){
+  let n=0,p=0,m=0;
+  PHRASES.forEach(ph=>{const s=statusOf(ph.id);if(s==="n")n++;else if(s==="p")p++;else m++;});
+  $("kN").textContent=n; $("kP").textContent=p; $("kM").textContent=m;
+  $("dPct").textContent=m+" / "+PHRASES.length;
+  $("dFill").style.width=(m/PHRASES.length*100)+"%";
+  const list=$("dList"); list.innerHTML="";
+  const label={n:["Nova","n"],p:["Em treino","p"],m:["Dominada","m"]};
+  PHRASES.forEach(ph=>{
+    const s=statusOf(ph.id), st=stats[ph.id];
+    const acc = st&&st.a? Math.round(st.c/st.a*100)+"%":"—";
+    const li=document.createElement("li");
+    li.innerHTML="<span class='st "+label[s][1]+"'>"+label[s][0]+"</span>"+
+      "<span class='ptxt'>"+ph.vars[0].pt+"</span>"+
+      "<span class='acc'>"+acc+"</span>";
+    list.appendChild(li);
+  });
+}
+function resetProgress(){
+  if(confirm("Zerar todo o progresso do quiz?")){ stats={}; save(); buildDash(); refreshHome(); }
+}
+
+refreshHome();
+</script>
+</body>
+</html>
